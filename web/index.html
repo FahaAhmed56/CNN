@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNN Vision Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>👁️ CNN Vision Lab</h1>
+  <p class="sub">A <b>convolutional neural network</b> built from scratch, next to a plain neural network (MLP) of the same size. Paint a digit or load one, <b>shift it around</b>, and see which network copes, and what the CNN's filters see.</p>
+  <main>
+    <section class="card">
+      <h2>1 · The digit <small>(8×8 pixels)</small></h2>
+      <div id="grid"></div>
+      <p class="hint">Click / drag to paint · right-click to erase</p>
+      <div class="btns"><button id="sample">🎲 Load a real digit</button><button id="clear">🧽 Clear</button></div>
+      <div class="pad">
+        <span></span><button data-d="0,-1">▲</button><span></span>
+        <button data-d="-1,0">◀</button><span class="shiftlbl" id="shiftLbl">shift</span><button data-d="1,0">▶</button>
+        <span></span><button data-d="0,1">▼</button><span></span>
+      </div>
+      <p id="truth"></p>
+    </section>
+
+    <section class="card">
+      <h2>2 · Predictions</h2>
+      <div class="preds">
+        <div><h3>🧠 CNN <small id="cnnSize"></small></h3><div class="big" id="cnnGuess"></div><div id="cnnBars"></div></div>
+        <div><h3>🔢 MLP <small id="mlpSize"></small></h3><div class="big" id="mlpGuess"></div><div id="mlpBars"></div></div>
+      </div>
+      <p class="info">Both were trained on digits shifted by up to 1 pixel. With similar parameter counts, the CNN copes better, because each filter is reused at every position.</p>
+    </section>
+
+    <section class="card wide">
+      <h2>3 · What the CNN sees <small>(top: its 8 learned 3×3 filters · bottom: where each one fires on your digit)</small></h2>
+      <div id="filters"></div>
+      <div id="maps"></div>
+    </section>
+  </main>
+  <script src="model.js"></script>
+  <script src="nets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
